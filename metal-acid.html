@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>آزمایشگاه کسری انیسی: واکنش فلزها با اسید</title>
+<meta name="claude:search" content="آزمایشگاه مجازی شیمی نهم به فارسی. منیزیم، آلومینیم، روی، آهن و مس را در هیدروکلریک اسید می‌اندازید، حباب‌ها و دما را می‌بینید، گاز هیدروژن را با شعله آزمایش می‌کنید و معادله را موازنه می‌کنید. درباره‌ی سری فعالیت فلزها.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#edf2f1;--panel:#fff;--ink:#14302f;--mute:#5a7371;--line:#cddad8;--glass:#8fb0ad;--accent:#0b7a6f;--on:#fff;--ok:#16794c;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a19;--panel:#162826;--ink:#e4f1ef;--mute:#8fadaa;--line:#2a4542;--glass:#6b9692;--accent:#4fd1c0;--on:#08201d;--ok:#5fd39a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0e1a19;--panel:#162826;--ink:#e4f1ef;--mute:#8fadaa;--line:#2a4542;--glass:#6b9692;--accent:#4fd1c0;--on:#08201d;--ok:#5fd39a;--bad:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.8}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+.by{font-weight:700;color:var(--accent)}
+h1{font-size:1.5rem;font-weight:900;margin:0}
+.sub{margin:2px 0 14px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+h2{font-size:1rem;margin:0 0 8px}
+.top{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.top{grid-template-columns:240px 1fr}}
+canvas{width:100%;max-width:240px;aspect-ratio:220/300;display:block;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.sel{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}
+button.go{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}
+.lbl{font-size:.85rem;color:var(--mute);margin-bottom:4px}
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.read div{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:.8rem;color:var(--mute)}
+.read b{display:block;font-size:1.25rem;color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.obs{min-height:3.6em;color:var(--ink);margin:8px 0}
+.test{margin-top:6px;min-height:2.4em;font-weight:700}
+.flash{animation:fl .8s ease-out}
+@keyframes fl{0%{background:#ffd54f;color:#000}100%{background:transparent}}
+.eq{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font-size:1.05rem}
+.sp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:2px 6px;background:var(--bg)}
+.sp button{padding:0 8px;line-height:1.5}
+.sp .f{font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:8px;text-align:center}
+td,th{border-bottom:1px solid var(--line);padding:3px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{font-size:.8rem;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="by">آزمایشگاه کسری انیسی</div>
+<h1>واکنش فلزها با هیدروکلریک اسید</h1>
+<p class="sub">کدام فلز فعال‌تر است؟ فلز را در لوله بینداز، حباب‌ها را ببین، گاز را بسنج و معادله را موازنه کن.</p>
+
+<div class="top">
+ <section class="card">
+  <canvas id="cv" width="440" height="600" role="img" aria-label="لوله‌ی آزمایش حاوی اسید و فلز"></canvas>
+  <div class="read">
+   <div>حجم گاز (میلی‌لیتر)<b id="rg">۰</b><span class="bar"><i id="bg"></i></span></div>
+   <div>دما (سانتی‌گراد)<b id="rt">۲۵</b></div>
+   <div>فلز باقی‌مانده<b id="rl">۱۰۰٪</b><span class="bar"><i id="bl" style="width:100%"></i></span></div>
+   <div>زمان (ثانیه)<b id="rs">۰</b></div>
+  </div>
+ </section>
+ <section class="card">
+  <h2>۱. فلز را انتخاب کن</h2>
+  <div class="chips" id="mc"></div>
+  <div class="lbl">غلظت اسید</div>
+  <div class="chips" id="cc"></div>
+  <div class="chips"><button class="go" id="go" type="button">فلز را بینداز</button><button id="rs2" type="button">لوله‌ی تازه</button><button id="sp" type="button">سرعت ×۱</button></div>
+  <div class="obs" id="obs">یک فلز انتخاب کن و دکمه‌ی «فلز را بینداز» را بزن.</div>
+  <h2>۲. گاز را بشناس</h2>
+  <button id="tb" type="button" disabled>چوب‌کبریت شعله‌ور را نزدیک کن</button>
+  <div class="test" id="tr"></div>
+ </section>
+</div>
+
+<section class="card">
+ <h2>۳. معادله را موازنه کن</h2>
+ <div class="eq" id="eq"></div>
+ <div class="chips"><button class="go" id="ck" type="button">بررسی کن</button><button id="pr" type="button">معادله‌ی تمرینی جدید</button></div><div class="note" id="pt"></div>
+ <div id="ckr"></div>
+</section>
+
+<section class="card">
+ <h2>۴. فعالیت فلزها</h2>
+ <div class="chips" id="sr"></div>
+ <div id="sc" class="obs">هر فلزی را که امتحان کنی، اینجا ثبت می‌شود. با دو فلز، ترتیب فعالیت را می‌بینی.</div>
+ <p class="note">این آزمایش شبیه‌سازی است. آزمایش واقعی با اسید را فقط در آزمایشگاه مدرسه و با نظارت معلم انجام بده.</p>
+</section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var H2='H<sub>2</sub>';
+var M={
+ Mg:{n:'منیزیم',c:'#d5dde1',rate:5,delay:0,heat:28,lab:'خیلی سریع',
+  txt:'حباب‌های فراوان و تند بالا می‌آیند و لوله به‌وضوح گرم می‌شود.',
+  re:[['Mg',{Mg:1}],['HCl',{H:1,Cl:1}]],pr:[['MgCl<sub>2</sub>',{Mg:1,Cl:2}],[H2,{H:2}]],co:[1,2,1,1]},
+ Al:{n:'آلومینیم',c:'#c3cbd0',rate:3,delay:4,heat:14,lab:'سریع، با تأخیر',
+  txt:'ابتدا تقریباً چیزی دیده نمی‌شود، چون لایه‌ی اکسید روی آلومینیم را پوشانده. بعد از چند ثانیه واکنش شروع می‌شود.',
+  re:[['Al',{Al:1}],['HCl',{H:1,Cl:1}]],pr:[['AlCl<sub>3</sub>',{Al:1,Cl:3}],[H2,{H:2}]],co:[2,6,2,3]},
+ Zn:{n:'روی',c:'#8e9fae',rate:1.8,delay:0,heat:6,lab:'متوسط',
+  txt:'حباب‌ها با سرعت متوسط تولید می‌شوند و گرمای کمی آزاد می‌شود.',
+  re:[['Zn',{Zn:1}],['HCl',{H:1,Cl:1}]],pr:[['ZnCl<sub>2</sub>',{Zn:1,Cl:2}],[H2,{H:2}]],co:[1,2,1,1]},
+ Fe:{n:'آهن',c:'#5c6469',rate:.8,delay:0,heat:2,lab:'کند',
+  txt:'حباب‌ها کم و آهسته‌اند و محلول کم‌کم به سبز کم‌رنگ می‌گراید.',
+  re:[['Fe',{Fe:1}],['HCl',{H:1,Cl:1}]],pr:[['FeCl<sub>2</sub>',{Fe:1,Cl:2}],[H2,{H:2}]],co:[1,2,1,1]},
+ Cu:{n:'مس',c:'#c7702f',rate:0,delay:0,heat:0,lab:'بی‌واکنش',
+  txt:'هیچ حبابی دیده نمی‌شود. مس با این اسید واکنش نمی‌دهد.'}
+};
+M.Na={n:'سدیم',c:'#cfd3d6',rate:8,delay:0,heat:35,lab:'بسیار سریع',txt:'حباب‌ها بسیار تند و فراوان‌اند و لوله داغ می‌شود. سدیم بسیار فعال است و در واقعیت این واکنش خطرناک است.'};
+M.Ca={n:'کلسیم',c:'#dad6c9',rate:6.5,delay:0,heat:30,lab:'خیلی سریع',txt:'حباب‌های فراوان و گرمای زیاد دیده می‌شود. کلسیم از فلزهای بسیار فعال است.'};
+M.Sn={n:'قلع',c:'#aab3b8',rate:.4,delay:0,heat:1,lab:'خیلی کند',txt:'فقط چند حباب ریز و آهسته دیده می‌شود. قلع فعالیت کمی دارد.'};
+M.Ag={n:'نقره',c:'#dfe2e5',rate:0,delay:0,heat:0,lab:'بی‌واکنش',txt:'هیچ حبابی دیده نمی‌شود. نقره با این اسید واکنش نمی‌دهد.'};
+var order=['Na','Ca','Mg','Al','Zn','Fe','Sn','Cu','Ag'],CF={'0.5':.5,'1':1,'2':1.8};
+var cur='Mg',conc='1',spd=1,co,tested={};
+var st,bub=[],cv=$('cv'),cx=cv.getContext('2d');
+function fa(n,d){return Number(n).toLocaleString('fa-IR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function reset(){st={on:false,done:false,t:0,gas:0,left:1,T:25,r:0};bub=[];$('tr').textContent='';$('obs').textContent=nr()?'این فلز را امتحان کن و ببین چه می‌شود.':'فلز '+M[cur].n+' و اسید آماده‌اند. دکمه‌ی «فلز را بینداز» را بزن.';$('go').disabled=false;$('tb').disabled=true}
+function chips(id,list,get,fn){var b=$(id);b.innerHTML='';list.forEach(function(k){var e=document.createElement('button');e.type='button';e.textContent=get(k);e.onclick=function(){fn(k);paint()};e.dataset.k=k;b.appendChild(e)})}
+function paint(){[].forEach.call($('mc').children,function(e){e.className=e.dataset.k===cur?'sel':''});[].forEach.call($('cc').children,function(e){e.className=e.dataset.k===conc?'sel':''});
+ $('sr').innerHTML='';order.forEach(function(k){var s=document.createElement('span');s.className='sp';s.innerHTML='<span class="f">'+k+'</span>'+(tested[k]?'<span class="ok">'+tested[k]+'</span>':'<span class="note">؟</span>');$('sr').appendChild(s)});
+ var t=order.filter(function(k){return tested[k]});
+ if(t.length>=2){var s=t.slice().sort(function(a,b){return M[b].rate-M[a].rate});$('sc').innerHTML='ترتیب فعالیت بر اساس آزمایش‌های تو (از فعال‌تر به کم‌فعال‌تر):<br><b style="direction:ltr;display:inline-block">'+s.join(' &gt; ')+'</b>'+(t.length<9?'<br><span class="note">فلزهای بیشتری را امتحان کن تا ترتیب کامل شود.</span>':'<br><span class="note">فلزی که واکنش تندتری با اسید دارد، فعال‌تر است. مس و نقره با اسید واکنش نمی‌دهد.</span>')}
+}
+function pick(k){cur=k;EQ=null;$('pt').textContent='';if(V[k]){var o=gen(k,'HCl');M[k].re=o.re;M[k].pr=o.pr}reset();buildEq()}
+function buildEq(){var q=$('eq'),r=EQ||M[cur];$('ckr').innerHTML='';q.innerHTML='';
+ if(!r.re){q.innerHTML='<span class="note" style="direction:rtl">این فلز واکنش نمی‌دهد، پس معادله‌ای برای موازنه وجود ندارد.</span>';$('ck').disabled=true;return}
+ $('ck').disabled=false;co=[1,1,1,1];var sp=r.re.concat(r.pr);
+ sp.forEach(function(s,i){if(i===2){q.insertAdjacentHTML('beforeend','<span>→</span>')}else if(i>0){q.insertAdjacentHTML('beforeend','<span>+</span>')}
+  var d=document.createElement('span');d.className='sp';d.innerHTML='<button type="button" aria-label="کم کن">−</button><b>1</b><button type="button" aria-label="زیاد کن">+</button><span class="f">'+s[0]+'</span>';
+  var b=d.querySelectorAll('button'),n=d.querySelector('b');
+  b[0].onclick=function(){co[i]=Math.max(1,co[i]-1);n.textContent=co[i]};b[1].onclick=function(){co[i]=Math.min(9,co[i]+1);n.textContent=co[i]};q.appendChild(d)})}
+$('ck').onclick=function(){var r=EQ||M[cur],L={},R={},sp=r.re.concat(r.pr);
+ sp.forEach(function(s,i){var T=i<2?L:R;for(var e in s[1])T[e]=(T[e]||0)+s[1][e]*co[i]});
+ var els=Object.keys(L).concat(Object.keys(R)).filter(function(v,i,a){return a.indexOf(v)===i}),ok=true,h='<table><tr><th>عنصر</th><th>سمت چپ</th><th>سمت راست</th><th></th></tr>';
+ els.forEach(function(e){var a=L[e]||0,b=R[e]||0,g=a===b;if(!g)ok=false;h+='<tr><td style="direction:ltr">'+e+'</td><td>'+fa(a)+'</td><td>'+fa(b)+'</td><td class="'+(g?'ok':'no')+'">'+(g?'✓':'✗')+'</td></tr>'});
+ h+='</table><p class="'+(ok?'ok':'no')+'">'+(ok?'آفرین! تعداد اتم‌ها دو طرف برابر است و معادله موازنه شد. در واکنش، فلز جای هیدروژن اسید را می‌گیرد و گاز هیدروژن آزاد می‌شود.':'هنوز موازنه نیست. ضریب‌ها را طوری عوض کن که تعداد هر اتم دو طرف یکی شود.')+'</p>';$('ckr').innerHTML=h};
+$('go').onclick=function(){if(st.on||st.done)return;st.on=true;$('go').disabled=true;tested[cur]=nr()?'بی‌واکنش':M[cur].lab;$('obs').textContent=M[cur].txt;paint()};
+$('rs2').onclick=function(){reset()};
+$('sp').onclick=function(){spd=spd===1?5:1;this.textContent='سرعت ×'+fa(spd)};
+$('tb').onclick=function(){var e=$('tr');e.textContent='';void e.offsetWidth;e.className='test flash';e.textContent='شعله با صدای «پَق» خاموش می‌شود. این گاز هیدروژن است، چون هیدروژن می‌سوزد و با هوا منفجر می‌شود.'};
+var EQ=null,V={Na:1,Ca:2,Mg:2,Al:3,Zn:2,Fe:2,Sn:2};
+function nr(){return !M[cur].rate}
+function sub(n){return n>1?'<sub>'+n+'</sub>':''}
+function gen(k,ac){var v=V[k],z={},sa={},sf,a1;z[k]=1;
+ if(ac==='HCl'){a1=['HCl',{H:1,Cl:1}];sf=k+'Cl'+sub(v);sa[k]=1;sa.Cl=v}
+ else{a1=['H<sub>2</sub>SO<sub>4</sub>',{H:2,S:1,O:4}];
+  if(v===1){sf=k+'<sub>2</sub>SO<sub>4</sub>';sa={S:1,O:4};sa[k]=2}
+  else if(v===2){sf=k+'SO<sub>4</sub>';sa={S:1,O:4};sa[k]=1}
+  else{sf=k+'<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>';sa={S:3,O:12};sa[k]=2}}
+ return{re:[[k,z],a1],pr:[[sf,sa],['H<sub>2</sub>',{H:2}]]}}
+$('pr').onclick=function(){var ks=Object.keys(V),k=ks[Math.floor(Math.random()*ks.length)],h=Math.random()<.5;EQ=gen(k,h?'HCl':'H2SO4');buildEq();$('pt').textContent='معادله‌ی تمرینی: '+M[k].n+' با '+(h?'هیدروکلریک':'سولفوریک')+' اسید'};
+function tick(ts){var dt=Math.min(.05,(ts-(tick.l||ts))/1000)*spd;tick.l=ts;var m=M[cur],cf=CF[conc];
+ if(st.on){st.t+=dt;var r=(nr()||st.t<m.delay)?0:m.rate*cf;st.r=r;st.gas=Math.min(50,st.gas+r*dt);st.left=1-st.gas/50;
+  if(st.gas>=50||(nr()&&st.t>6)){st.on=false;st.done=true;st.r=0;$('obs').textContent=nr()?'این فلز بدون تغییر ماند: با هیدروکلریک اسید واکنش نمی‌دهد.':'فلز تمام شد و واکنش پایان یافت.'}
+  if(st.gas>=8&&!nr())$('tb').disabled=false}
+ var tg=25+((st.on&&st.r>0)?m.heat*cf:0);st.T+=(tg-st.T)*Math.min(1,dt*.6);
+ $('rg').textContent=fa(st.gas,0);$('bg').style.width=st.gas*2+'%';$('rt').textContent=fa(st.T,0);$('rl').textContent=fa(st.left*100,0)+'٪';$('bl').style.width=st.left*100+'%';$('rs').textContent=fa(st.t,0);
+ if(Math.random()<st.r*dt*7&&st.left>0)bub.push({x:110+(Math.random()-.5)*26,y:244,r:1.5+Math.random()*3,v:40+Math.random()*50});
+ bub.forEach(function(b){b.y-=b.v*dt*(spd>1?2:1);b.x+=Math.sin(b.y/9)*.3});bub=bub.filter(function(b){return b.y>112});
+ draw();requestAnimationFrame(tick)}
+function draw(){var m=M[cur],g=getComputedStyle(document.documentElement).getPropertyValue('--glass').trim()||'#8fb0ad';
+ cx.setTransform(2,0,0,2,0,0);cx.clearRect(0,0,220,300);
+ function tube(){cx.beginPath();cx.moveTo(60,24);cx.lineTo(60,220);cx.arc(110,220,50,Math.PI,0,true);cx.lineTo(160,24)}
+ cx.save();tube();cx.clip();
+ var p=st.gas/50,lc=cur==='Fe'?'rgba('+Math.round(190-70*p)+','+Math.round(225-5*p)+','+Math.round(235-80*p)+',.55)':'rgba(190,225,235,.5)';
+ cx.fillStyle=lc;cx.fillRect(50,110,120,180);
+ if(st.left>0){var s=.35+.65*st.left;cx.fillStyle=m.c;cx.beginPath();cx.roundRect?cx.roundRect(110-17*s,262-12*s,34*s,12*s,3):cx.rect(110-17*s,262-12*s,34*s,12*s);cx.fill()}
+ cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=1.2;bub.forEach(function(b){cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.stroke()});
+ if(st.r>0){cx.fillStyle='rgba(255,255,255,.55)';for(var i=0;i<Math.min(14,st.r*4);i++){cx.beginPath();cx.arc(66+((i*37+Math.floor(st.t*6))%88),112+(i%2)*2,2+(i%3),0,7);cx.fill()}}
+ cx.restore();cx.strokeStyle=g;cx.lineWidth=4;cx.lineCap='round';tube();cx.stroke();
+ cx.beginPath();cx.moveTo(54,24);cx.lineTo(166,24);cx.stroke()}
+chips('mc',order,function(k){return M[k].n+' '+k},pick);
+chips('cc',['0.5','1','2'],function(k){return fa(k,k==='1'||k==='2'?0:1)+' مولار'},function(k){conc=k;reset()});
+pick(cur);paint();requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
