@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایش مجازی شیمی</title>
+<style>
+:root{--bg:#070b1a;--line:rgba(255,255,255,.14);--txt:#e8ecff;--mut:#9aa6d6;--ac:#7aa7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--txt);font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif;line-height:1.9;min-height:100vh;
+background:radial-gradient(1100px 700px at 85% -10%,#1b2668 0,transparent 60%),radial-gradient(900px 600px at 0% 110%,#3b1263 0,transparent 55%),var(--bg);background-attachment:fixed}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;padding:8px 14px;background:rgba(7,11,26,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto}
+nav .logo{font-weight:800;white-space:nowrap;margin-left:14px;background:linear-gradient(90deg,#7aa7ff,#46e6a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav button{font:inherit;font-size:14px;color:var(--mut);background:transparent;border:1px solid transparent;border-radius:999px;padding:4px 14px;cursor:pointer;white-space:nowrap;transition:.2s}
+nav button:hover{color:#fff;border-color:var(--line)}
+nav button.on{color:#06101f;background:var(--ac);font-weight:700;box-shadow:0 0 18px var(--ac)}
+.page{display:none;max-width:1120px;margin:0 auto;padding:22px 16px 60px;animation:fade .5s}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* cover */
+#p0{max-width:none;padding:0;position:relative;min-height:calc(100vh - 52px);overflow:hidden}
+#p0.on{display:flex;align-items:center;justify-content:center}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.cover{position:relative;z-index:2;text-align:center;padding:30px 18px;max-width:860px;width:100%}
+.badge{display:inline-block;padding:3px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mut);font-size:14px;background:rgba(255,255,255,.05)}
+.cover h1{font-size:clamp(38px,8vw,78px);margin:10px 0 0;line-height:1.25;background:linear-gradient(90deg,#7aa7ff,#c77dff,#ff6b8b,#ffb703,#46e6a6);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite;filter:drop-shadow(0 0 22px rgba(122,167,255,.35))}
+@keyframes flow{to{background-position:300% 0}}
+.cover .sub{font-size:20px;color:var(--mut);margin:0 0 20px}
+.glass{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.team{padding:20px 18px;margin:0 auto 20px}
+.grp{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:20px;font-weight:800;margin-bottom:12px}
+.grp .cls{background:linear-gradient(135deg,#7aa7ff,#c77dff);color:#06101f;padding:2px 18px;border-radius:12px}
+.grp .gn{border:1px solid var(--ac);padding:2px 16px;border-radius:12px;color:#fff;box-shadow:0 0 16px rgba(122,167,255,.4) inset}
+.names{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.names span{padding:4px 16px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid var(--line);font-size:17px;transition:.25s}
+.names span:hover{transform:translateY(-3px);background:rgba(122,167,255,.25)}
+.teacher{margin-top:10px;color:var(--mut);font-size:15px}
+.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:8px 22px;color:#06101f;background:var(--ac);font-weight:800;box-shadow:0 0 22px color-mix(in srgb,var(--ac) 60%,transparent);transition:.2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);box-shadow:none}
+.btn.big{font-size:19px;padding:10px 34px}
+.minis{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.mini{cursor:pointer;padding:10px 16px;min-width:150px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);transition:.25s;font-size:15px}
+.mini:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 0 24px var(--c)}
+.mini b{display:block;color:var(--c);font-size:17px}
+/* experiment pages */
+.hd{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.hd .num{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:32px;font-weight:900;color:#06101f;background:var(--ac);box-shadow:0 0 30px var(--ac)}
+.hd h2{margin:0;font-size:28px}
+.hd p{margin:0;color:var(--mut)}
+.goal{padding:12px 16px;border-right:4px solid var(--ac);background:rgba(255,255,255,.05);border-radius:12px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.card{padding:14px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.card h3{margin:0 0 8px;font-size:18px;color:var(--ac)}
+canvas.cv{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#05081a}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;margin-top:8px;color:#d4dcff}
+.ctrl label b{color:var(--ac);font-weight:700;text-align:left;direction:rtl}
+input[type=range]{width:100%;accent-color:var(--ac);height:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.big{font-size:22px;font-weight:800;color:#fff;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin-top:10px;text-align:center;text-shadow:0 0 14px var(--ac)}
+.big small{display:block;font-size:13px;color:var(--mut);font-weight:400;text-shadow:none}
+.note{font-size:14px;color:var(--mut);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+td,th{border:1px solid var(--line);padding:3px 8px;text-align:center}
+th{background:rgba(255,255,255,.07)}
+.st{display:inline-block;padding:2px 12px;border-radius:10px;font-weight:700}
+.ok{background:#1b7f5c}.bad{background:#a6334a}
+select{font:inherit;background:#101733;color:#fff;border:1px solid var(--line);border-radius:10px;padding:3px 8px}
+details{margin-top:10px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+summary{cursor:pointer;color:var(--ac);font-weight:700}
+.concl{margin-top:16px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px dashed var(--ac)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}
+sup{font-size:.7em}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <span class="logo">⚗ آزمایش مجازی شیمی</span>
+  <button data-i="0" class="on">صفحه اول</button>
+  <button data-i="1">۱ · گرانش</button>
+  <button data-i="2">۲ · الکترومغناطیس</button>
+  <button data-i="3">۳ · هسته‌ای قوی</button>
+  <button data-i="4">۴ · هسته‌ای ضعیف</button>
+</nav>
+
+<!-- ========== COVER ========== -->
+<section class="page on" id="p0">
+  <canvas id="cv"></canvas>
+  <div class="cover">
+    <span class="badge">آزمایشگاه مجازی · پایه نهم</span>
+    <h1>آزمایش مجازی شیمی</h1>
+    <p class="sub">چهار نیروی بنیادی طبیعت</p>
+    <div class="glass team">
+      <div class="grp"><span class="cls">کلاس ۹/۴</span><span class="gn">گروه ۱ — چهار نیروی بنیادی</span></div>
+      <div class="names">
+        <span>کسری انیسی</span>
+        <span>سروش گل محمدی</span>
+        <span>سیدامین غضنفری پور</span>
+        <span>کوروش کیای سنجی</span>
+        <span>امیرحسین متولی</span>
+      </div>
+      <div class="teacher">دبیر: استاد رضوانی</div>
+    </div>
+    <button class="btn big" onclick="go(1)">ورود به آزمایشگاه ✦</button>
+    <div class="minis">
+      <div class="mini" style="--c:#4da3ff" onclick="go(1)"><b>آزمایش ۱</b>نیروی گرانش</div>
+      <div class="mini" style="--c:#ff4d6d" onclick="go(2)"><b>آزمایش ۲</b>نیروی الکترومغناطیسی</div>
+      <div class="mini" style="--c:#ffb703" onclick="go(3)"><b>آزمایش ۳</b>نیروی هسته‌ای قوی</div>
+      <div class="mini" style="--c:#46e6a6" onclick="go(4)"><b>آزمایش ۴</b>نیروی هسته‌ای ضعیف</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GRAVITY ========== -->
+<section class="page" id="p1">
+  <div class="hd"><div class="num">۱</div><div><h2>آزمایش ۱ — نیروی گرانش</h2><p>ضعیف‌ترین نیروی بنیادی، اما با بُرد بی‌نهایت</p></div></div>
+  <div class="goal"><b>هدف:</b> بررسی اینکه نیروی گرانش بین دو جسم چگونه به جرم و فاصله بستگی دارد (قانون گرانش عمومی نیوتن: F = G·m₁·m₂ / r²) و دیدن اینکه چرا این نیرو فقط در مقیاس سیاره‌ها و ستاره‌ها محسوس است.</div>
+  <div class="grid2">
+    <div class="card"><h3>🪐 محفظهٔ آزمایش گرانش</h3><canvas class="cv" id="cg" width="760" height="340"></canvas>
+      <div class="note">اندازهٔ کره‌ها و طول پیکان‌ها در مقیاس لگاریتمی کشیده شده‌اند تا همهٔ حالت‌ها از «دو دانش‌آموز» تا «خورشید و زمین» قابل دیدن باشند.</div></div>
+    <div class="card ctrl"><h3>⚙ پنل کنترل</h3>
+      <label>جرم جسم ۱ (m₁) <b id="g1o"></b></label><input type="range" id="g1" min="-1" max="31" step="0.05" value="1.78">
+      <label>جرم جسم ۲ (m₂) <b id="g2o"></b></label><input type="range" id="g2" min="-1" max="31" step="0.05" value="1.78">
+      <label>فاصلهٔ مرکزها (r) <b id="gro"></b></label><input type="range" id="gr" min="-1" max="12" step="0.05" value="0">
+      <div class="note">حالت‌های آماده:</div>
+      <div class="row">
+        <button class="btn ghost" data-pre="60,60,1">دو دانش‌آموز</button>
+        <button class="btn ghost" data-pre="0.1,5.97e24,6.371e6">سیب و زمین</button>
+        <button class="btn ghost" data-pre="5.97e24,7.35e22,3.84e8">زمین و ماه</button>
+        <button class="btn ghost" data-pre="1.99e30,5.97e24,1.496e11">خورشید و زمین</button>
+      </div>
+      <div class="big" id="gF"></div>
+      <table><tr><th>فاصله</th><th>r</th><th>۲r</th><th>۳r</th></tr><tr><th>نیرو (N)</th><td id="gt1"></td><td id="gt2"></td><td id="gt3"></td></tr></table>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>🍎 افتادن سیب (اثر روزمرهٔ گرانش)</h3><canvas class="cv" id="cd" width="760" height="230"></canvas></div>
+    <div class="card ctrl"><h3>⚙ کنترل سقوط</h3>
+      <label>سیاره <b></b></label>
+      <select id="dp"><option value="9.81">زمین (g = ۹٫۸۱)</option><option value="1.62">ماه (g = ۱٫۶۲)</option><option value="3.71">مریخ (g = ۳٫۷۱)</option><option value="24.79">مشتری (g = ۲۴٫۷۹)</option></select>
+      <label>ارتفاع سیب <b id="dho"></b></label><input type="range" id="dh" min="1" max="10" step="0.5" value="5">
+      <div class="row"><button class="btn" id="dgo">🍎 رها کن</button></div>
+      <div class="big" id="dres">—<small>زمان و سرعت برخورد</small></div>
+    </div>
+  </div>
+  <div class="concl"><b>نتیجه‌گیری:</b> با افزایش جرم‌ها نیرو زیاد می‌شود و با افزایش فاصله، به‌صورت وارونِ مجذور فاصله کم می‌شود (دو برابر شدن فاصله ← ۴ برابر کمتر). گرانش همیشه «جاذبه» است، برد نامحدود دارد و عامل حرکت ماه و سیارات، جزر و مد و شکل‌گیری کیهان است.</div>
+  <details><summary>پرسش‌های آزمایش</summary><p>۱) فاصله را ۳ برابر کنید؛ نیرو چند برابر می‌شود؟ (جدول را ببینید) — ۲) چرا نیروی گرانش بین دو دانش‌آموز احساس نمی‌شود ولی بین زمین و ماه بسیار بزرگ است؟ — ۳) آیا سقوط سیب روی ماه کندتر است؟ چرا؟</p></details>
+</section>
+
+<!-- ========== ELECTROMAGNETIC ========== -->
+<section class="page" id="p2">
+  <div class="hd"><div class="num">۲</div><div><h2>آزمایش ۲ — نیروی الکترومغناطیسی</h2><p>دومین نیروی قوی طبیعت؛ سازندهٔ اتم‌ها و مولکول‌ها</p></div></div>
+  <div class="goal"><b>هدف:</b> مشاهدهٔ جذب و دفع بارهای الکتریکی (قانون کولن: F = k·q₁·q₂ / r²) و دیدن اینکه جریان الکتریکی در یک سیم‌پیچ، آهن‌ربای الکتریکی می‌سازد.</div>
+  <div class="grid2">
+    <div class="card"><h3>⚡ بخش الف: بارهای الکتریکی و میدان</h3><canvas class="cv" id="ce" width="760" height="340"></canvas></div>
+    <div class="card ctrl"><h3>⚙ پنل کنترل</h3>
+      <label>بار q₁ <b id="q1o"></b></label><input type="range" id="q1" min="-5" max="5" step="0.5" value="2">
+      <label>بار q₂ <b id="q2o"></b></label><input type="range" id="q2" min="-5" max="5" step="0.5" value="-2">
+      <label>فاصله (r) <b id="ero"></b></label><input type="range" id="er" min="5" max="38" step="1" value="20">
+      <div class="row"><button class="btn" id="erel">رها کن ▶</button><button class="btn ghost" id="erst">بازگشت ↺</button></div>
+      <div class="big" id="eF"></div>
+      <div class="note">هم‌نام‌ها یکدیگر را می‌رانند و ناهم‌نام‌ها یکدیگر را می‌ربایند. خط‌های متحرک، میدان الکتریکی را نشان می‌دهند.</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>🧲 بخش ب: آهن‌رباي الکتریکی</h3><canvas class="cv" id="cm" width="760" height="300"></canvas></div>
+    <div class="card ctrl"><h3>⚙ کنترل آهن‌ربا</h3>
+      <label>تعداد دورهای سیم‌پیچ <b id="mno"></b></label><input type="range" id="mn" min="10" max="100" step="5" value="50">
+      <label>شدت جریان <b id="mio"></b></label><input type="range" id="mi" min="0" max="5" step="0.25" value="2.5">
+      <div class="row"><button class="btn" id="msw">کلید: روشن</button></div>
+      <div class="big" id="mres"></div>
+      <div class="note">چون الکتریسیته و مغناطیس به هم وابسته‌اند، بار متحرک (جریان) میدان مغناطیسی می‌سازد.</div>
+    </div>
+  </div>
+  <div class="concl"><b>نتیجه‌گیری:</b> نیروی الکترومغناطیسی بین ذرات باردار اثر می‌کند، می‌تواند جذب یا دفع باشد، بُردش نامحدود و قدرتش بسیار بیشتر از گرانش است و ذرهٔ حاملش فوتون است. با افزایش دور سیم‌پیچ یا جریان، میدان مغناطیسی و نیروی جذب بیشتر می‌شود.</div>
+  <details><summary>پرسش‌های آزمایش</summary><p>۱) چه ترکیبی از بارها باعث دفع می‌شود؟ — ۲) اگر فاصله نصف شود نیرو چه تغییری می‌کند؟ — ۳) دو راه برای قوی‌تر کردن آهن‌ربای الکتریکی بنویسید.</p></details>
+</section>
+
+<!-- ========== STRONG ========== -->
+<section class="page" id="p3">
+  <div class="hd"><div class="num">۳</div><div><h2>آزمایش ۳ — نیروی هسته‌ای قوی</h2><p>قوی‌ترین نیروی بنیادی؛ نگهبان پایداری هستهٔ اتم</p></div></div>
+  <div class="goal"><b>هدف:</b> مشاهدهٔ نقش نیروی هسته‌ای قوی در کنار هم نگه‌داشتن پروتون‌ها و نوترون‌ها در هسته (با وجود دفع الکتریکی پروتون‌ها) و دیدن کوارک‌ها و گلوئون‌ها درون نوکلئون.</div>
+  <div class="grid2">
+    <div class="card"><h3>⚛ بخش الف: هستهٔ اتم</h3><canvas class="cv" id="cs" width="760" height="360"></canvas></div>
+    <div class="card ctrl"><h3>⚙ ساخت هسته</h3>
+      <label>تعداد پروتون (Z) <b id="szo"></b></label><input type="range" id="sz" min="1" max="20" step="1" value="6">
+      <label>تعداد نوترون (N) <b id="sno"></b></label><input type="range" id="sn" min="0" max="26" step="1" value="6">
+      <div class="row">
+        <button class="btn" id="sst">نیروی قوی: روشن</button>
+        <button class="btn ghost" id="srs">دوباره بساز ↺</button>
+      </div>
+      <div class="big" id="sel"></div>
+      <div id="sstat" class="note"></div>
+      <div class="note">🔴 پروتون (بار مثبت) · 🔵 نوترون (خنثی). نیروی قوی را خاموش کنید و ببینید چه می‌شود!</div>
+    </div>
+  </div>
+  <div class="card"><h3>🔬 بخش ب: درون پروتون و نوترون (کوارک‌ها و گلوئون‌ها)</h3><canvas class="cv" id="cq" width="760" height="260"></canvas>
+    <div class="note">پروتون = دو کوارک بالا (u) و یک کوارک پایین (d)؛ نوترون = یک u و دو d. گلوئون‌ها (خط‌های موجی زرد) کوارک‌ها را به هم می‌چسبانند.</div></div>
+  <div class="concl"><b>نتیجه‌گیری:</b> نیروی قوی بسیار قوی‌تر از دفع الکتریکی پروتون‌هاست اما بُردش فقط در حد اندازهٔ هسته است. بدون آن هیچ هسته‌ای پایدار نبود و ماده به شکل امروزی وجود نداشت. ذرهٔ حامل آن گلوئون است. همچنین، تعداد مناسب نوترون‌ها برای پایداری هسته‌های بزرگ‌تر لازم است.</div>
+  <details><summary>پرسش‌های آزمایش</summary><p>۱) وقتی نیروی قوی خاموش شد، چرا پروتون‌ها از هم دور شدند؟ — ۲) نیروی قوی چه چیزی را درون پروتون کنار هم نگه می‌دارد؟ — ۳) چرا نوترون‌ها به پایداری هسته کمک می‌کنند؟</p></details>
+</section>
+
+<!-- ========== WEAK ========== -->
+<section class="page" id="p4">
+  <div class="hd"><div class="num">۴</div><div><h2>آزمایش ۴ — نیروی هسته‌ای ضعیف</h2><p>نیرویی که نوع ذرات را تغییر می‌دهد</p></div></div>
+  <div class="goal"><b>هدف:</b> مشاهدهٔ واپاشی بتا (تبدیل نوترون به پروتون) و کاربرد آن در تعیین سن آثار باستانی با کربن ۱۴.</div>
+  <div class="card"><h3>☢ بخش الف: واپاشی بتا</h3><canvas class="cv" id="cw" width="760" height="360"></canvas>
+    <div class="row"><button class="btn" id="wgo">▶ شروع واپاشی</button><button class="btn ghost" id="wrs">↺ بازگشت</button></div></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3>🦴 بخش ب: ساعت کربن ۱۴</h3><canvas class="cv" id="cc" width="760" height="300"></canvas></div>
+    <div class="card ctrl"><h3>⚙ کنترل زمان</h3>
+      <label>زمان سپری‌شده <b id="cyo"></b></label><input type="range" id="cy" min="0" max="30000" step="50" value="0">
+      <div class="row"><button class="btn" id="cpl">▶ پخش</button></div>
+      <div class="note">نمونه‌های آماده:</div>
+      <div class="row">
+        <button class="btn ghost" data-yr="2000">چوب ۲۰۰۰ ساله</button>
+        <button class="btn ghost" data-yr="5730">نیمه‌عمر</button>
+        <button class="btn ghost" data-yr="12000">فسیل ۱۲۰۰۰ ساله</button>
+      </div>
+      <div class="big" id="cres"></div>
+      <div class="note">هر اتم زردرنگ، یک C-14 پایدارنشده است و هر اتم خاکستری به N-14 واپاشیده است. نیمه‌عمر کربن ۱۴ حدود ۵۷۳۰ سال است.</div>
+    </div>
+  </div>
+  <div class="concl"><b>نتیجه‌گیری:</b> نیروی ضعیف می‌تواند نوع کوارک‌ها را تغییر دهد (d → u) و باعث واپاشی بتا شود؛ ذرات حامل آن بوزون‌های W و Z هستند. این نیرو از گرانش قوی‌تر ولی از نیروی قوی و الکترومغناطیسی ضعیف‌تر است و برد بسیار کوتاهی دارد. کاربردها: انرژی خورشید، تصویربرداری PET و تعیین سن با کربن ۱۴.</div>
+  <details><summary>پرسش‌های آزمایش</summary><p>۱) در واپاشی بتا چه ذراتی تولید می‌شوند؟ — ۲) پس از ۲ نیمه‌عمر چند درصد کربن ۱۴ باقی می‌ماند؟ — ۳) چرا بار الکتریکی در واپاشی بتا پایسته است؟</p></details>
+</section>
+
+<footer>آزمایش مجازی شیمی · کلاس ۹/۴ · گروه ۱ : کسری انیسی، سروش گل محمدی، سیدامین غضنفری پور، کوروش کیای سنجی، امیرحسین متولی</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const FA='۰۱۲۳۴۵۶۷۸۹';
+const fa=s=>String(s).replace(/\d/g,d=>FA[d]).replace(/\./g,'٫').replace(/-/g,'−');
+function sci(v){if(v===0)return fa(0);let e=Math.floor(Math.log10(Math.abs(v)));let m=v/Math.pow(10,e);let ms=m.toFixed(2);if(ms==='10.00'){ms='1.00';e++}return fa(ms)+' × ۱۰<sup>'+fa(e)+'</sup>'}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ACC=['#7aa7ff','#4da3ff','#ff4d6d','#ffb703','#46e6a6'];
+const tabs=[...document.querySelectorAll('#nav button')];
+const pages=[...document.querySelectorAll('.page')];
+let cur=0;
+function go(i){cur=i;pages.forEach((p,k)=>p.classList.toggle('on',k===i));tabs.forEach((b,k)=>b.classList.toggle('on',k===i));document.documentElement.style.setProperty('--ac',ACC[i]);window.scrollTo({top:0});if(i===0)resizeCover()}
+tabs.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+
+/* ---------- helpers ---------- */
+const STARS=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,s:Math.random()*6}));
+function bg(x,W,H,t,c1='#0b1236',c2='#04060f'){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle='#fff';for(const s of STARS){x.globalAlpha=.3+.3*Math.sin(t*1.6+s.s);x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,6.283);x.fill()}x.globalAlpha=1}
+function sphere(x,cx,cy,r,c1,c2,glow){x.save();if(glow){x.shadowColor=glow;x.shadowBlur=r*.8}const g=x.createRadialGradient(cx-r*.35,cy-r*.35,r*.1,cx,cy,r);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill();x.restore()}
+function arrow(x,x1,y1,x2,y2,col,w){w=w||4;const a=Math.atan2(y2-y1,x2-x1);x.save();x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w;x.lineCap='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2-Math.cos(a)*8,y2-Math.sin(a)*8);x.stroke();x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-Math.cos(a-.45)*16,y2-Math.sin(a-.45)*16);x.lineTo(x2-Math.cos(a+.45)*16,y2-Math.sin(a+.45)*16);x.closePath();x.fill();x.restore()}
+function txt(x,s,px,py,size,col,al){x.fillStyle=col||'#fff';x.font=(size||16)+'px Tahoma,"Segoe UI",sans-serif';x.textAlign=al||'center';x.textBaseline='middle';x.fillText(s,px,py)}
+function wavy(x,ax,ay,bx,by,amp,freq,ph,col,w){const L=Math.hypot(bx-ax,by-ay),a=Math.atan2(by-ay,bx-ax);x.save();x.strokeStyle=col;x.lineWidth=w||2;x.shadowColor=col;x.shadowBlur=8;x.beginPath();for(let i=0;i<=40;i++){const u=i/40,o=Math.sin(u*freq*6.283+ph)*amp;const px=ax+Math.cos(a)*L*u-Math.sin(a)*o,py=ay+Math.sin(a)*L*u+Math.cos(a)*o;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
+
+/* ---------- cover ---------- */
+const cvEl=$('cv'),cvx=cvEl.getContext('2d');
+function resizeCover(){const r=cvEl.getBoundingClientRect();cvEl.width=Math.max(300,r.width);cvEl.height=Math.max(300,r.height)}
+window.addEventListener('resize',resizeCover);resizeCover();
+const drift=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),r:Math.random()*5+3,v:Math.random()*.02+.005,h:Math.random()*360}));
+function loopCover(dt,t){const W=cvEl.width,H=cvEl.height,x=cvx;bg(x,W,H,t,'#0d1546','#05030f');
+ for(const d of drift){d.y-=d.v*dt;if(d.y<-.05)d.y=1.05;x.fillStyle='hsla('+d.h+',90%,65%,.35)';x.shadowColor='hsl('+d.h+',90%,65%)';x.shadowBlur=14;x.beginPath();x.arc(d.x*W+Math.sin(t+d.h)*10,d.y*H,d.r,0,6.283);x.fill()}x.shadowBlur=0;
+ const cx=W*.5,cy=H*.5,S=Math.min(W,H)/2.2;
+ for(let k=0;k<3;k++){x.save();x.translate(cx,cy);x.rotate(k*1.047+t*.05);x.strokeStyle='rgba(122,167,255,.16)';x.lineWidth=1.4;x.beginPath();x.ellipse(0,0,S*1.25,S*.42,0,0,6.283);x.stroke();const a=t*(0.6+k*.15)+k*2;sphere(x,Math.cos(a)*S*1.25,Math.sin(a)*S*.42,6,'#fff','#4da3ff','#4da3ff');x.restore()}
+ sphere(x,cx,cy,18,'#ffe08a','#ff8a00','#ffb703')}
+
+/* ---------- gravity ---------- */
+const cg=$('cg'),G=6.674e-11;
+function setG(a,b,c){$('g1').value=Math.log10(a);$('g2').value=Math.log10(b);$('gr').value=Math.log10(c)}
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const p=b.dataset.pre.split(',').map(Number);setG(p[0],p[1],p[2])});
+function loopG(dt,t){const x=cg.getContext('2d'),W=760,H=340;bg(x,W,H,t);
+ const e1=+$('g1').value,e2=+$('g2').value,er=+$('gr').value;
+ const m1=Math.pow(10,e1),m2=Math.pow(10,e2),r=Math.pow(10,er),F=G*m1*m2/(r*r);
+ $('g1o').innerHTML=sci(m1)+' kg';$('g2o').innerHTML=sci(m2)+' kg';$('gro').innerHTML=sci(r)+' m';
+ $('gF').innerHTML='F = '+sci(F)+' N<small>نیروی گرانش بین دو جسم</small>';
+ $('gt1').innerHTML=sci(F);$('gt2').innerHTML=sci(F/4);$('gt3').innerHTML=sci(F/9);
+ const r1=16+(e1+1)*1.45,r2=16+(e2+1)*1.45,dpx=210+(er+1)*25,c1=380-dpx/2,c2=380+dpx/2,cy=140;
+ for(let k=0;k<3;k++){const ph=((t*28+k*30)%90)/90;x.strokeStyle='rgba(77,163,255,'+(.35*(1-ph))+')';x.lineWidth=2;x.beginPath();x.arc(c1,cy,r1+ph*60,0,6.283);x.stroke();x.beginPath();x.arc(c2,cy,r2+ph*60,0,6.283);x.stroke()}
+ sphere(x,c1,cy,r1,'#9fd8ff','#14408f','#4da3ff');sphere(x,c2,cy,r2,'#e6e6ee','#4a4a62','#aab');
+ txt(x,'m₁',c1,cy,16,'#fff');txt(x,'m₂',c2,cy,16,'#fff');
+ const len=clamp(26+(Math.log10(F)+12)*2.4,18,110);
+ const pul=1+.06*Math.sin(t*5);
+ arrow(x,c1+r1+8,cy,c1+r1+8+len*pul,cy,'#ffd166',5);arrow(x,c2-r2-8,cy,c2-r2-8-len*pul,cy,'#ffd166',5);
+ txt(x,'F',(c1+r1+8+len/2),cy-18,18,'#ffd166');txt(x,'F',(c2-r2-8-len/2),cy-18,18,'#ffd166');
+ const yy=H-62;x.strokeStyle='#8fb3ff';x.lineWidth=2;x.beginPath();x.moveTo(c1,yy);x.lineTo(c2,yy);x.moveTo(c1,yy-8);x.lineTo(c1,yy+8);x.moveTo(c2,yy-8);x.lineTo(c2,yy+8);x.stroke();
+ x.save();x.fillStyle='#0b1236';x.fillRect(380-62,yy-14,124,28);x.restore();
+ txt(x,'r = '+fa(r<1e4?r.toFixed(2):r.toExponential(2).replace('e+',' × 10^'))+' m',380,yy,14,'#cfe0ff');
+ txt(x,'F = G·m₁·m₂ / r²',380,H-18,16,'#7aa7ff')}
+/* apple drop */
+const cd=$('cd');let dS={t:0,run:false,done:false};
+$('dgo').onclick=()=>{dS={t:0,run:true,done:false}};
+function loopD(dt,t){const x=cd.getContext('2d'),W=760,H=230;
+ const g=+$('dp').value,h=+$('dh').value,T=Math.sqrt(2*h/g);$('dho').textContent=fa(h)+' متر';
+ const sky={9.81:['#1a4a9c','#7fb4ff'],1.62:['#05050c','#25253a'],3.71:['#4a1a12','#c4663a'],24.79:['#4a2e10','#d9a06a']}[$('dp').value];
+ const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,sky[0]);gr.addColorStop(1,sky[1]);x.fillStyle=gr;x.fillRect(0,0,W,H);
+ if($('dp').value==='1.62'){x.fillStyle='#fff';x.globalAlpha=.5;for(const s of STARS){x.beginPath();x.arc(s.x*W,s.y*H*.8,s.r,0,6.283);x.fill()}x.globalAlpha=1}
+ x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,H-30,W,30);
+ const ground=H-34,top=26;
+ if(dS.run){dS.t+=dt;if(dS.t>=T){dS.t=T;dS.run=false;dS.done=true}}
+ const yd=h>0?(0.5*g*dS.t*dS.t)/h:0,y=lerp(top,ground-14,clamp(yd,0,1));
+ x.fillStyle='#5a3a1e';x.fillRect(150,40,22,H-70);x.fillStyle='#2e9d4a';x.beginPath();x.arc(160,38,52,0,6.283);x.fill();x.beginPath();x.arc(125,58,34,0,6.283);x.fill();x.beginPath();x.arc(196,58,34,0,6.283);x.fill();
+ x.strokeStyle='rgba(255,255,255,.5)';x.setLineDash([5,5]);x.beginPath();x.moveTo(380,top);x.lineTo(380,ground);x.stroke();x.setLineDash([]);
+ txt(x,fa(h)+' m',404,(top+ground)/2,15,'#fff');
+ if(dS.run||dS.done){x.globalAlpha=.3;for(let k=1;k<6;k++){sphere(x,300,y-k*7*Math.min(1,dS.t*2),12,'#ff5a5a','#b01212')}x.globalAlpha=1}
+ sphere(x,300,y,13,'#ff7a7a','#c1121f','#ff4d4d');x.fillStyle='#2e9d4a';x.fillRect(298,y-19,4,8);
+ arrow(x,470,70,470,150,'#ffd166',4);txt(x,'F = m·g',520,110,16,'#ffd166');
+ txt(x,'زمان: '+fa(dS.t.toFixed(2))+' s',640,60,16,'#fff');
+ if(dS.done)$('dres').innerHTML='t = '+fa(T.toFixed(2))+' s · v = '+fa((g*T).toFixed(1))+' m/s<small>زمان و سرعت برخورد</small>';
+ else if(!dS.run)$('dres').innerHTML='t = '+fa(T.toFixed(2))+' s (پیش‌بینی)<small>زمان و سرعت برخورد</small>'}
+
+/* ---------- electromagnetic ---------- */
+const ce=$('ce');let emDirty=true,sim=null,lines=[];
+['q1','q2','er'].forEach(id=>$(id).oninput=()=>{emDirty=true;sim=null});
+$('erel').onclick=()=>{const px=+$('er').value*9;sim={x1:380-px/2,x2:380+px/2,v:0,done:false}};
+$('erst').onclick=()=>{sim=null;emDirty=true};
+function trace(c){const out=[];const pos=c.filter(a=>a.q>0),neg=c.filter(a=>a.q<0);let src,sg;if(pos.length){src=pos;sg=1}else if(neg.length){src=neg;sg=-1}else return out;
+ for(const s of src){const n=14;for(let k=0;k<n;k++){const th=k/n*6.283+.1;let px=s.x+Math.cos(th)*15,py=s.y+Math.sin(th)*15;const p=new Path2D();p.moveTo(px,py);
+  for(let i=0;i<500;i++){let ex=0,ey=0;for(const a of c){const dx=px-a.x,dy=py-a.y,d2=dx*dx+dy*dy+1,d=Math.sqrt(d2);ex+=a.q*dx/(d2*d);ey+=a.q*dy/(d2*d)}const m=Math.hypot(ex,ey)||1;px+=sg*ex/m*4;py+=sg*ey/m*4;p.lineTo(px,py);if(px<0||px>760||py<0||py>340)break;if(c.some(a=>a!==s&&Math.hypot(px-a.x,py-a.y)<14))break}
+  out.push(p)}}return out}
+function charge(x,cx,cy,q){const r=14+Math.abs(q)*2.2;if(q>0)sphere(x,cx,cy,r,'#ff9aa8','#c1121f','#ff4d6d');else if(q<0)sphere(x,cx,cy,r,'#9ad0ff','#1550b8','#4da3ff');else sphere(x,cx,cy,r,'#ddd','#667');txt(x,q>0?'+':q<0?'−':'0',cx,cy,r*1.1,'#fff')}
+function loopE(dt,t){const x=ce.getContext('2d'),W=760,H=340;bg(x,W,H,t,'#14081c','#04040c');
+ const q1=+$('q1').value,q2=+$('q2').value,rc=+$('er').value;
+ $('q1o').textContent=fa(q1)+' μC';$('q2o').textContent=fa(q2)+' μC';$('ero').textContent=fa(rc)+' cm';
+ let x1=380-rc*4.5,x2=380+rc*4.5;
+ if(sim){const d=sim.x2-sim.x1;const s=Math.sign(q1*q2);if(s!==0&&!sim.done){const acc=3500*Math.abs(q1*q2)/(d*d);sim.v=(sim.v+acc)*.985;sim.v=Math.min(sim.v,9);const mv=sim.v*s;
+  sim.x1-=mv*.5*1;sim.x2+=mv*.5*1;if(sim.x2-sim.x1<(14+Math.abs(q1)*2.2)+(14+Math.abs(q2)*2.2)){sim.done=true;sim.spark=1}if(sim.x1<60||sim.x2>700)sim.done=true}
+  x1=sim.x1;x2=sim.x2;emDirty=true}
+ if(emDirty){lines=trace([{x:x1,y:170,q:q1},{x:x2,y:170,q:q2}]);emDirty=false}
+ x.save();x.lineWidth=1.6;x.strokeStyle='rgba(255,210,120,.65)';x.setLineDash([9,7]);x.lineDashOffset=-t*30;for(const p of lines)x.stroke(p);x.restore();
+ const K=8.99e9,d=(x2-x1)/9/100,F=K*Math.abs(q1*q2)*1e-12/(d*d);
+ const kind=q1===0||q2===0?'بدون نیرو':q1*q2>0?'دفع':'جذب';
+ $('eF').innerHTML='F = '+(F>=1000?sci(F):fa(F.toFixed(2)))+' N<small>نوع نیرو: '+kind+'</small>';
+ charge(x,x1,170,q1);charge(x,x2,170,q2);
+ if(kind!=='بدون نیرو'){const L=16+Math.min(70,Math.log10(1+F)*38);const rep=kind==='دفع';
+  arrow(x,x1+(rep?-20:20),250,x1+(rep?-20-L:20+L),250,'#ffd166',4);arrow(x,x2+(rep?20:-20),250,x2+(rep?20+L:-20-L),250,'#ffd166',4);
+  txt(x,rep?'دفع':'جذب',380,290,18,'#ffd166')}
+ if(sim&&sim.spark>0){sim.spark-=dt;const m=(x1+x2)/2;for(let k=0;k<10;k++){const a=k*.63+t*9,r=sim.spark*40+14;x.strokeStyle='rgba(255,240,150,'+sim.spark+')';x.lineWidth=2;x.beginPath();x.moveTo(m+Math.cos(a)*14,170+Math.sin(a)*14);x.lineTo(m+Math.cos(a)*r,170+Math.sin(a)*r);x.stroke()}}
+ txt(x,'F = k·q₁·q₂ / r²',380,22,16,'#ff8aa0')}
+/* electromagnet */
+const cm=$('cm');let mOn=true;
+$('msw').onclick=()=>{mOn=!mOn;$('msw').textContent='کلید: '+(mOn?'روشن':'خاموش')};
+const clipsPos=[-150,-110,-70,-30,30,70,110,150,190,-190];
+function clipShape(x,cx,cy,a){x.save();x.translate(cx,cy);x.rotate(a);x.strokeStyle='#cfd8e8';x.lineWidth=2;x.beginPath();x.roundRect(-9,-4,18,8,4);x.stroke();x.beginPath();x.roundRect(-6,-2,12,4,2);x.stroke();x.restore()}
+function loopM(dt,t){const x=cm.getContext('2d'),W=760,H=300;bg(x,W,H,t,'#101830','#05060e');
+ const n=+$('mn').value,I=+$('mi').value;$('mno').textContent=fa(n)+' دور';$('mio').textContent=fa(I)+' A';
+ const B=mOn?n*I:0,k=Math.min(10,Math.floor(B/40));
+ $('mres').innerHTML=(mOn?'قدرت آهن‌ربا ∝ n·I = '+fa(B):'جریان قطع است')+'<small>گیره‌های جذب‌شده: '+fa(k)+' از ۱۰</small>';
+ x.fillStyle='#1b2442';x.fillRect(0,H-34,W,34);
+ // field ellipses
+ if(mOn&&B>0){for(let i=0;i<4;i++){const ph=((t*.7+i*.25)%1);x.strokeStyle='rgba(255,77,109,'+(.5*(1-ph)*Math.min(1,B/120))+')';x.lineWidth=2;x.beginPath();x.ellipse(380,125,40+ph*130,60+ph*110,0,0,6.283);x.stroke()}}
+ // wires + battery
+ x.strokeStyle='#e8c14d';x.lineWidth=4;x.beginPath();x.moveTo(350,40);x.lineTo(210,40);x.lineTo(210,118);x.moveTo(410,40);x.lineTo(550,40);x.lineTo(550,118);x.stroke();
+ x.fillStyle='#2a3558';x.fillRect(180,118,60,56);x.fillStyle=mOn?'#46e6a6':'#555';x.fillRect(186,124,48,44);txt(x,'+  −',210,146,16,'#06101f');
+ x.fillStyle='#e8c14d';x.fillRect(520,118,60,0);
+ // nail
+ const g=x.createLinearGradient(360,0,400,0);g.addColorStop(0,'#8a93a8');g.addColorStop(.5,'#e9eef7');g.addColorStop(1,'#7c859b');x.fillStyle=g;x.fillRect(368,34,24,150);x.beginPath();x.moveTo(368,184);x.lineTo(380,214);x.lineTo(392,184);x.fill();x.fillRect(352,30,56,8);
+ // coil
+ const turns=Math.round(8+n/10);x.lineWidth=4;for(let i=0;i<turns;i++){const yy=50+i*(112/turns);x.strokeStyle=mOn?'#ff9a3c':'#a56a2b';x.beginPath();x.ellipse(380,yy,26,6,0,0,6.283);x.stroke()}
+ // clips
+ for(let i=0;i<10;i++){if(i<k){const cy=224+i*12,jx=Math.sin(t*9+i)*1.5;clipShape(x,380+jx,cy,Math.PI/2+Math.sin(t*3+i)*.08)}else{clipShape(x,380+clipsPos[i]+(clipsPos[i]>=0?60:-60)*0+(clipsPos[i]>0?40:-40),H-44,(i*.9)%1.2-.4)}}
+ txt(x,'N',380,12,13,'#ff8aa0');txt(x,'S',380,H-16,13,'#8fb3ff');txt(x,'منبع جریان',210,200,14,'#cfe0ff');txt(x,'سیم‌پیچ',500,100,14,'#ffb870')}
+
+/* ---------- strong ---------- */
+const cs=$('cs'),cq=$('cq');let nuc=[],strongOn=true;
+const EL=[['H','هیدروژن'],['He','هلیم'],['Li','لیتیم'],['Be','برلیم'],['B','بور'],['C','کربن'],['N','نیتروژن'],['O','اکسیژن'],['F','فلوئور'],['Ne','نئون'],['Na','سدیم'],['Mg','منیزیم'],['Al','آلومینیوم'],['Si','سیلیسیم'],['P','فسفر'],['S','گوگرد'],['Cl','کلر'],['Ar','آرگون'],['K','پتاسیم'],['Ca','کلسیم']];
+function nucInit(){const Z=+$('sz').value,N=+$('sn').value,n=Z+N;const ty=[];for(let i=0;i<Z;i++)ty.push(1);for(let i=0;i<N;i++)ty.push(0);ty.sort(()=>Math.random()-.5);nuc=[];
+ for(let i=0;i<n;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*Math.sqrt(n)*11;nuc.push({x:380+Math.cos(a)*r,y:180+Math.sin(a)*r,vx:0,vy:0,p:ty[i]})}
+ $('szo').textContent=fa(Z);$('sno').textContent=fa(N);
+ const e=EL[Z-1],ratio=N/Z;let ok;if(Z===1)ok=N<=1;else if(Z===2)ok=N>=1&&N<=2;else ok=ratio>=.9&&ratio<=1.5;
+ $('sel').innerHTML=fa(Z+N)+'<sup style="font-size:.6em"></sup> '+e[0]+' <small>'+e[1]+' · عدد جرمی '+fa(Z+N)+'</small>';
+ $('sstat').innerHTML='نسبت N/Z = '+fa(ratio.toFixed(2))+' → <span class="st '+(ok?'ok':'bad')+'">'+(ok?'هستهٔ احتمالاً پایدار':'هستهٔ ناپایدار')+'</span>'}
+['sz','sn'].forEach(id=>$(id).oninput=nucInit);$('srs').onclick=nucInit;
+$('sst').onclick=()=>{strongOn=!strongOn;$('sst').textContent='نیروی قوی: '+(strongOn?'روشن':'خاموش');nucInit()};
+nucInit();
+function nucStep(){const R=11,n=nuc.length;for(let i=0;i<n;i++){const a=nuc[i];for(let j=i+1;j<n;j++){const b=nuc[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;if(d>150)continue;const ux=dx/d,uy=dy/d;let fr=0;
+  if(d<2*R)fr+=(2*R-d)*.12;
+  if(strongOn){if(d>=18&&d<46)fr-=.9;else if(d>=46&&d<60)fr-=.9*(60-d)/14}
+  if(a.p&&b.p)fr+=520/(Math.max(d,12)*Math.max(d,12));
+  a.vx-=ux*fr;a.vy-=uy*fr;b.vx+=ux*fr;b.vy+=uy*fr}}
+ for(const a of nuc){a.vx+=(Math.random()-.5)*.35;a.vy+=(Math.random()-.5)*.35;a.vx*=.93;a.vy*=.93;const s=Math.hypot(a.vx,a.vy);if(s>8){a.vx*=8/s;a.vy*=8/s}a.x+=a.vx;a.y+=a.vy}}
+function loopS(dt,t){const x=cs.getContext('2d'),W=760,H=360;bg(x,W,H,t,'#1a1204','#06040a');
+ nucStep();nucStep();
+ if(strongOn){x.strokeStyle='rgba(255,200,60,.38)';x.lineWidth=2;for(let i=0;i<nuc.length;i++)for(let j=i+1;j<nuc.length;j++){const a=nuc[i],b=nuc[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<32){wavy(x,a.x,a.y,b.x,b.y,2.5,3,t*14+i,'rgba(255,200,60,.55)',1.4)}}}
+ else{for(const a of nuc)if(a.p&&Math.hypot(a.x-380,a.y-180)>70){/* repulsion cue */}}
+ for(const a of nuc){if(a.p){sphere(x,a.x,a.y,11,'#ff9aa8','#c1121f','#ff4d6d');txt(x,'+',a.x,a.y,12,'#fff')}else sphere(x,a.x,a.y,11,'#9ad0ff','#1b52b8','#4da3ff')}
+ txt(x,strongOn?'نیروی قوی روشن است: هسته پایدار می‌ماند':'نیروی قوی خاموش است: فقط دفع الکتریکی پروتون‌ها!',380,22,17,strongOn?'#ffd166':'#ff6b8b')}
+const qh=[{c:'#ff5a5a',t:'u'},{c:'#5aff8a',t:'u'},{c:'#5a9bff',t:'d'}];
+function nucleon(x,cx,cy,types,t,lab,rim){const R=88;sphere(x,cx,cy,R,'rgba(255,255,255,.12)','rgba(255,255,255,.02)',rim);x.strokeStyle=rim;x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,6.283);x.stroke();
+ const pts=[];for(let i=0;i<3;i++){const a=t*1.4+i*2.094,r=40+Math.sin(t*3+i)*5;pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}
+ const cols=['#ff5a5a','#5aff8a','#5a9bff'];
+ for(let i=0;i<3;i++){const j=(i+1)%3;wavy(x,pts[i][0],pts[i][1],pts[j][0],pts[j][1],5,4,t*10+i,'#ffd166',2.2)}
+ for(let i=0;i<3;i++){sphere(x,pts[i][0],pts[i][1],16,'#fff',cols[i],cols[i]);txt(x,types[i],pts[i][0],pts[i][1],15,'#06101f')}
+ txt(x,lab,cx,cy+R+20,17,'#fff')}
+function loopQ(dt,t){const x=cq.getContext('2d'),W=760,H=260;bg(x,W,H,t,'#1a1204','#06040a');
+ nucleon(x,200,115,['u','u','d'],t,'پروتون (uud) · بار +۱','#ff4d6d');nucleon(x,560,115,['u','d','d'],t+1.3,'نوترون (udd) · بار ۰','#4da3ff');
+ wavy(x,300,115,460,115,8,3,t*8,'#ffd166',3);txt(x,'گلوئون‌ها',380,88,14,'#ffd166')}
+
+/* ---------- weak ---------- */
+const cw=$('cw');let wT=0,wRun=false;
+$('wgo').onclick=()=>{wT=0;wRun=true};$('wrs').onclick=()=>{wT=0;wRun=false};
+const UC='#ffd166',DC='#4ee1ff';
+function loopW(dt,t){const x=cw.getContext('2d'),W=760,H=360;if(wRun){wT+=dt;if(wT>=7){wT=7;wRun=false}}const p=wT/7;bg(x,W,H,t,'#06180f','#03060a');
+ const cx=200,cy=175,R=92,conv=clamp((p-.38)/.1,0,1),jit=p<.4?3:1.2;
+ const jx=(Math.random()-.5)*jit,jy=(Math.random()-.5)*jit;
+ const rr=Math.round(lerp(77,255,conv)),gg=Math.round(lerp(141,90,conv)),bb=Math.round(lerp(255,90,conv));
+ const col='rgb('+rr+','+gg+','+bb+')';
+ sphere(x,cx+jx,cy+jy,R,'rgba('+rr+','+gg+','+bb+',.55)','rgba('+rr+','+gg+','+bb+',.12)',col);x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.arc(cx+jx,cy+jy,R,0,6.283);x.stroke();
+ const q=[];for(let i=0;i<3;i++){const a=t*1.2+i*2.094;q.push([cx+jx+Math.cos(a)*42,cy+jy+Math.sin(a)*42])}
+ for(let i=0;i<3;i++){const j=(i+1)%3;wavy(x,q[i][0],q[i][1],q[j][0],q[j][1],4,4,t*9+i,'rgba(255,209,102,.6)',1.6)}
+ const isU=[true,false,conv>.5];
+ for(let i=0;i<3;i++){const c=isU[i]?UC:DC;let r=15;if(i===2&&p>.25&&p<.5)r=15+Math.sin(t*30)*2.5;sphere(x,q[i][0],q[i][1],r,'#fff',c,c);txt(x,isU[i]?'u':'d',q[i][0],q[i][1],14,'#06101f')}
+ txt(x,conv>.5?'پروتون (p⁺)':'نوترون (n⁰)',cx,cy+R+22,18,'#fff');
+ let wx=null;
+ if(p>=.3&&p<.5){const wp=(p-.3)/.2;wx=[lerp(q[2][0],cx+R+80,wp),lerp(q[2][1],cy-10,wp)];wavy(x,q[2][0],q[2][1],wx[0],wx[1],6,3,t*14,'#c77dff',3);sphere(x,wx[0],wx[1],13,'#e9c4ff','#7a2fd1','#c77dff');txt(x,'W⁻',wx[0],wx[1]-26,16,'#e9c4ff')}
+ if(p>=.5){const ep=(p-.5)/.5,bx=cx+R+80,by=cy-10;
+  const ex=bx+ep*300,ey=by-ep*90,nx=bx+ep*300,ny=by+ep*110;
+  x.save();x.setLineDash([4,6]);x.strokeStyle='rgba(78,225,255,.6)';x.lineWidth=2;x.beginPath();x.moveTo(bx,by);x.lineTo(ex,ey);x.stroke();x.strokeStyle='rgba(200,200,210,.5)';x.beginPath();x.moveTo(bx,by);x.lineTo(nx,ny);x.stroke();x.restore();
+  sphere(x,ex,ey,10,'#bfefff','#1a7fb0','#4ee1ff');txt(x,'e⁻',ex,ey-22,17,'#9fe8ff');
+  sphere(x,nx,ny,8,'#eee','#777','#ccc');txt(x,'ν̄ₑ',nx,ny+22,17,'#ddd')}
+ const msg=p<.3?'۱) نوترونِ آزاد ناپایدار است و آمادهٔ واپاشی می‌شود…':p<.5?'۲) نیروی ضعیف: یک کوارک d به u تبدیل می‌شود و بوزون W⁻ آزاد می‌کند':p<1?'۳) W⁻ به الکترون و پادنوترینو واپاشیده می‌شود؛ نوترون پروتون شد!':'✔ n⁰ → p⁺ + e⁻ + ν̄ₑ   (بار: ۰ → +۱ − ۱ + ۰)';
+ x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,H-42,W,42);txt(x,msg,380,H-21,16,'#eafff4');
+ x.fillStyle='#46e6a6';x.fillRect(0,0,W*p,4)}
+/* carbon-14 */
+const cc=$('cc');let cYr=0,cPlay=false;
+function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=mul(2026),NA=200,HL=5730,decay=Array.from({length:NA},()=>-Math.log(1-rnd())*HL/Math.LN2);
+$('cy').oninput=e=>{cYr=+e.target.value};
+$('cpl').onclick=()=>{if(cYr>=30000)cYr=0;cPlay=!cPlay;$('cpl').textContent=cPlay?'⏸ توقف':'▶ پخش'};
+document.querySelectorAll('[data-yr]').forEach(b=>b.onclick=()=>{cYr=+b.dataset.yr;cPlay=false;$('cpl').textContent='▶ پخش'});
+function loopC(dt,t){const x=cc.getContext('2d'),W=760,H=300;if(cPlay){cYr+=dt*2800;if(cYr>=30000){cYr=30000;cPlay=false;$('cpl').textContent='▶ پخش'}}
+ $('cy').value=cYr;$('cyo').textContent=fa(Math.round(cYr))+' سال';
+ bg(x,W,H,t,'#08160f','#03070a');
+ let rem=0;for(let i=0;i<NA;i++){const c=i%20,r=Math.floor(i/20),px=34+c*20,py=36+r*20,alive=decay[i]>cYr;if(alive)rem++;
+  if(alive){sphere(x,px,py,7+Math.sin(t*3+i)*.5,'#fff3a0','#e8a800','#ffd166')}else{sphere(x,px,py,6,'#ccc','#555')}}
+ txt(x,'🟡 کربن ۱۴   ⚪ نیتروژن ۱۴',230,270,14,'#cfe',);
+ const fr=rem/NA,th=100*Math.pow(.5,cYr/HL),est=fr>0?-HL*Math.log2(fr):null;
+ $('cres').innerHTML=fa((fr*100).toFixed(1))+'٪ باقی‌مانده<small>مقدار نظری: '+fa(th.toFixed(1))+'٪ · سن برآوردی: '+(est===null?'بیش از حد قابل‌اندازه‌گیری':fa(Math.round(est))+' سال')+'</small>';
+ // chart
+ const X0=470,X1=740,Y0=240,Y1=40;x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=1.5;x.beginPath();x.moveTo(X0,Y1);x.lineTo(X0,Y0);x.lineTo(X1,Y0);x.stroke();
+ for(let k=1;k<=5;k++){const px=X0+(k*HL)/30000*(X1-X0);x.strokeStyle='rgba(255,255,255,.12)';x.beginPath();x.moveTo(px,Y0);x.lineTo(px,Y1);x.stroke();txt(x,fa(k)+'T',px,Y0+14,11,'#9aa')}
+ txt(x,'۱۰۰٪',X0-24,Y1,12,'#9aa');txt(x,'۵۰٪',X0-22,lerp(Y0,Y1,.5),12,'#9aa');txt(x,'درصد C-14',(X0+X1)/2,22,14,'#cfe');
+ x.strokeStyle='#46e6a6';x.lineWidth=3;x.beginPath();for(let i=0;i<=100;i++){const yr=i/100*30000,px=X0+i/100*(X1-X0),py=lerp(Y0,Y1,Math.pow(.5,yr/HL));i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+ const mx=X0+cYr/30000*(X1-X0),my=lerp(Y0,Y1,Math.pow(.5,cYr/HL));sphere(x,mx,my,8,'#fff','#ffb703','#ffb703');
+ txt(x,'T = نیمه‌عمر ≈ ۵۷۳۰ سال',(X0+X1)/2,Y0+34,12,'#9aa')}
+
+/* ---------- main loop ---------- */
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+ if(cur===0)loopCover(dt,t);
+ else if(cur===1){loopG(dt,t);loopD(dt,t)}
+ else if(cur===2){loopE(dt,t);loopM(dt,t)}
+ else if(cur===3){loopS(dt,t);loopQ(dt,t)}
+ else if(cur===4){loopW(dt,t);loopC(dt,t)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
